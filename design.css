@@ -1,0 +1,271 @@
+/* ===================== */
+/*   CSS RESET & BASE    */
+/* ===================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/* ===================== */
+/*   NAVIGATION BAR      */
+/* ===================== */
+
+#nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    background-color: white;
+    z-index: 100;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.nav-logo-image {
+    flex-shrink: 0;
+    padding: 5px 0;
+}
+
+.nav-logo-image img {
+    width: clamp(120px, 15vw, 200px);
+    height: auto;
+    display: block;
+}
+
+.topnav {
+    display: flex;
+    align-items: center;
+}
+
+.topnav-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.topnav a {
+    color: #cb6363;
+    text-align: center;
+    padding: 12px 16px;
+    text-decoration: none;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    font-size: clamp(14px, 1.5vw, 20px);
+    transition: background-color 0.2s, color 0.2s;
+    border-radius: 4px;
+}
+
+.topnav a:hover {
+    color: #833535;
+    background-color: aquamarine;
+}
+
+.topnav a.active {
+    color: #833535;
+}
+
+/* ===================== */
+/*   SCROLLBAR           */
+/* ===================== */
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: white; }
+::-webkit-scrollbar-thumb { background: #cb6363; }
+::-webkit-scrollbar-thumb:hover { background: aquamarine; }
+
+/* ===================== */
+/*   BACKGROUND          */
+/* ===================== */
+
+.body-bg {
+    background-color: white;
+}
+
+/* ===================== */
+/*   SHARED SECTION      */
+/* ===================== */
+
+#content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Reusable card layout: text left/right, image other side */
+.section-card {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin: 40px 0;
+    flex-wrap: wrap;
+}
+
+.section-card.reverse {
+    flex-direction: row-reverse;
+}
+
+.section-text {
+    flex: 1 1 300px;
+    color: #833535;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: justify;
+}
+
+.section-text h1 {
+    color: #cb6363;
+    margin-top: 0;
+}
+
+.section-text-bg {
+    background-color: aquamarine;
+    padding: 16px 20px;
+    border-radius: 4px;
+}
+
+.section-img {
+    flex: 0 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.section-img img {
+    width: clamp(180px, 25vw, 310px);
+    height: auto;
+    display: block;
+    border-radius: 4px;
+}
+
+/* ===================== */
+/*   INDEX PAGE          */
+/* ===================== */
+
+/* intro, code, art, game all use section-card now — see HTML */
+
+/* keep old class names working if needed */
+.intro-header, .code-header, .art-header, .game-header { color: #cb6363; }
+
+/* ===================== */
+/*   CODE PAGE           */
+/* ===================== */
+
+.major-header { color: #cb6363; }
+
+.major-content {
+    text-align: left;
+    color: #833535;
+    font-family: 'Courier New', Courier, monospace;
+    max-width: 700px;
+    margin: 40px auto 0;
+}
+
+.major-bg {
+    background-color: aquamarine;
+    padding: 16px 20px;
+    border-radius: 4px;
+}
+
+.major-image {
+    display: flex;
+    justify-content: center;
+    margin: 30px auto;
+}
+
+.major-image img {
+    width: clamp(200px, 40vw, 480px);
+    height: auto;
+    border-radius: 4px;
+}
+
+/* ===================== */
+/*   ABOUT PAGE          */
+/* ===================== */
+
+.about-header, .edu-header, .contact-header { color: #cb6363; }
+
+.about-section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.about-text, .edu-text, .contact-text {
+    color: #833535;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: justify;
+    margin-bottom: 32px;
+}
+
+.about-text-bg, .edu-text-bg, .contact-text-bg {
+    background-color: aquamarine;
+    padding: 16px 20px;
+    border-radius: 4px;
+}
+
+.edu-link {
+    color: #833535;
+}
+.edu-link:hover { color: #cb6363; }
+
+.contact-links { color: #833535; }
+.contact-links:hover { color: #cb6363; }
+
+/* ===================== */
+/*   FOOTER              */
+/* ===================== */
+
+hr { border-color: #cb6363; }
+
+footer {
+    color: #cb6363;
+    font-family: 'Courier New', Courier, monospace;
+    text-align: center;
+    font-weight: bold;
+    padding: 10px 0 20px;
+}
+
+/* ===================== */
+/*   LINKS               */
+/* ===================== */
+
+.github-links { color: #833535; }
+.github-links:hover { color: #cb6363; }
+
+/* ===================== */
+/*   MOBILE BREAKPOINTS  */
+/* ===================== */
+
+@media (max-width: 600px) {
+    #nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 8px 12px;
+    }
+
+    .topnav-right {
+        justify-content: flex-start;
+    }
+
+    .topnav a {
+        padding: 8px 10px;
+        font-size: 14px;
+    }
+
+    .section-card,
+    .section-card.reverse {
+        flex-direction: column;
+    }
+
+    .section-img img {
+        width: 100%;
+        max-width: 300px;
+    }
+}
